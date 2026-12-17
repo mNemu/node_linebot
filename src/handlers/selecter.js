@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import { dice } from './dice.js';
 import { doDiet } from './diet.js';
 import { viewHelp } from './help.js';
+import { doManga } from './manga.js';
 import { makeFlexMenu } from '../line/flexMenu.js';
 
 function streamToBuffer(stream) {
@@ -47,6 +48,8 @@ async function sendMessage(LPost) {
     msg = dice(arg);
   } else if (/^ *diet/.test(arg)) {
     msg = doDiet(arg);
+  } else if (/^ *作品/.test(arg)) {
+    msg = await doManga(arg, LPost.sname);
   } else if (arg.trim() === 'メニュー') {
     msg = makeFlexMenu();
   } else {

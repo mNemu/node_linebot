@@ -6,6 +6,7 @@ import { config } from './config.js';
 import { selecter } from './handlers/selecter.js';
 import { initScheduler } from './lib/scheduler.js';
 import { startDailyScheduleCron } from './cron/dailySchedule.js';
+import { startMangaCron } from './manga/check.js';
 import { scoreboardApi } from './scoreboard/api.js';
 import { molkkyApi } from './molkky/api.js';
 import { golfApi } from './golf/api.js';
@@ -16,6 +17,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 initScheduler();
 startDailyScheduleCron();
+startMangaCron();
 
 const app = express();
 
